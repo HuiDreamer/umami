@@ -1,3 +1,13 @@
+# Install with the pinned pnpm, then run the full app build (Prisma client,
+# tracker, geo data, OpenAPI client, workspace packages, Next.js) without the
+# steps that need a live database. Prisma code generation only needs a
+# syntactically valid DATABASE_URL, so a placeholder is used when none is set.
+[build]
+  command = "npx -y pnpm@12.3.4 install --frozen-lockfile && DATABASE_URL=${DATABASE_URL:-postgresql://user:password@localhost:5432/umami} npx -y pnpm@12.3.4 run build:docker"
+
+[build.environment]
+  PNPM_VERSION = "12.3.4"
+
 [functions]
 included_files = ["node_modules/.geo/**"]
 
