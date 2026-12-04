@@ -1,5 +1,7 @@
 packages:
-  - '**'
+  # The root app is listed first inside the brace group so Netlify's monorepo
+  # detection treats this repo as a single site, while pnpm still links every package.
+  - '{.,packages/*}'
   - '!dist'
   - '!**/dist/**'
 allowBuilds:
